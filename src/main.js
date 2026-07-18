@@ -7,8 +7,8 @@ addEventListener('scroll',()=>header?.classList.toggle('is-scrolled',scrollY>24)
 toggle?.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));menu?.classList.toggle('is-open',open);document.body.classList.toggle('menu-open',open)});
 menu?.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
 addEventListener('keydown',e=>e.key==='Escape'&&closeMenu());
-const reveals=document.querySelectorAll('.reveal');
-if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.1});reveals.forEach(e=>io.observe(e))}else reveals.forEach(e=>e.classList.add('is-visible'));
+const reveals=document.querySelectorAll('.reveal, .reveal-up, .reveal-left, .reveal-right, .reveal-scale, .reveal-fade');
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px',threshold:0});reveals.forEach(e=>io.observe(e))}else reveals.forEach(e=>e.classList.add('is-visible'));
 document.querySelectorAll('.faq-item>button').forEach(btn=>btn.addEventListener('click',()=>{const item=btn.closest('.faq-item');const open=!item.classList.contains('is-open');document.querySelectorAll('.faq-item').forEach(x=>{x.classList.remove('is-open');x.querySelector('button')?.setAttribute('aria-expanded','false')});if(open){item.classList.add('is-open');btn.setAttribute('aria-expanded','true')}}));
 const form=document.querySelector('[data-coach-form]'),result=document.querySelector('[data-coach-result]'),copy=document.querySelector('[data-result-copy]'),wa=document.querySelector('[data-whatsapp-result]');
 const goals={spiermassa:'spiermassa opbouwen',vetverlies:'gericht vet verliezen',structuur:'meer structuur creëren'};
